@@ -196,7 +196,6 @@ La restricción de presión se evalúa sobre toda la carga ($P_{pico}$) y no sol
 | [`sens_keff.jl`](sens_keff.jl) | Optimización y barridos. Incluye: flujo constante óptimo (`cte_por_barrido`); rampa óptima (`optim_nodes`, `caso`); barrido $T_{max}\times U$ (`tabla_final`); re-simulación de una tabla existente para agregar columnas (`completar_tabla`). |
 | [`perfiles.jl`](perfiles.jl) | Figuras. Incluye: perfiles temporales y radiales (`perfiles`); masa frente a $T_{max}$ y frente a $U$ (`grafico_masa_neta`, `grafico_masa_vs_U`); conjunto de figuras de adsorción (`graficos_adsorcion`). |
 | [`inputs/h2_propiedades_80K.csv`](inputs/h2_propiedades_80K.csv) | Tabla MINIREFPROP de $c_p$, $c_v$ y $k_g$ del H₂ a 80 K, de 0,1 a 10 MPa. |
-| [`cryo_ramp_historial.jl`](cryo_ramp_historial.jl) | Corridas exploratorias iniciales con parámetros antiguos, que ya no se usan. Se conserva por trazabilidad. |
 | [`prueba.jl`](prueba.jl) | Verificación de la instalación: corre la validación original del paquete (`finite_model_xiao.jl`). |
 
 Todos los CSV se escriben con `;` como separador y `,` decimal, para abrirlos directamente en Excel en español.
