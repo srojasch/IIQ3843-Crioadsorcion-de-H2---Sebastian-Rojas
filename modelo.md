@@ -22,7 +22,7 @@ El sistema es un tanque cilíndrico de 2,5 L hecho de acero inoxidable, cerrado 
 - **fase adsorbida:** H₂ retenido en los microporos del carbón;
 - **fase gas:** H₂ comprimido en los espacios vacíos del lecho.
 
-La adsorción libera calor (calor isostérico) y eso calienta el lecho. A mayor temperatura, el carbón retiene menos H₂ a la misma presión. El calor se evacúa por conducción radial a través del lecho hacia la pared y desde la pared al baño. Como el carbón activado es mal conductor, el centro del lecho es el punto más caliente.
+La adsorción libera calor, calentando el lecho durante la carga. A mayor temperatura, el sólido retiene menos H₂ a la misma presión. El calor se evacúa por conducción radial a través del lecho hacia la pared y desde la pared al baño. Como el carbón activado es mal conductor, el centro del lecho es el punto más caliente.
 
 La carga está limitada por dos condiciones de operación:
 
@@ -82,7 +82,7 @@ El modelo es el de [HydrogenAdsorption.jl v1.1.0](https://github.com/Kieraan/Hyd
 $$n_a(P,T) = n_0 \exp\left[-\left(\frac{RT}{\alpha + \beta T}\right)^{m} \ln^{m}\!\left(\frac{p_0}{P}\right)\right]$$
 ```
 
-**Calor isostérico de adsorción.** Depende de la carga local:
+**Calor de adsorción.** Depende de la carga local:
 ```math
 $$\Delta H = \alpha\,\left[\ln\left(\frac{n_0}{n_a}\right)\right]^{1/m}$$
 ```
@@ -112,7 +112,7 @@ $$P = \bar\rho\,\frac{R}{M_{H_2}}\,T_H, \qquad T_H = \frac{1}{\overline{(1/T)}},
 
 **Condiciones de borde.**
 
-- En el eje se impone simetría: $\left.\partial T/\partial r\right|_{r=0} = 0$.
+- Condición de simetría: $\left.\partial T/\partial r\right|_{r=0} = 0$.
 - En la interfaz lecho–pared el flujo de calor es continuo: $-k_{\text{eff}}\left.\partial T/\partial r\right|_{R_T} = k_w\,\dfrac{T(R_T) - T_w}{e/2}$.
 
 **Balance de energía de la pared.** La pared recibe calor del lecho y lo entrega al baño a través del coeficiente externo $U$:
@@ -155,7 +155,7 @@ Los promedios cilíndricos ($\bar n_a$, $T_H$) se integran con la regla del trap
 $$\max_{\mathbf z \ge 0}\; m_{ads}(t_f) \quad \text{s.a.}\quad \max_{r,t} T(r,t) \le T_{max}, \qquad \max_t P(t) \le P_{max} = 6\ \text{MPa}$$
 ```
 
-**Restricciones como penalizaciones.** Se incorporan como penalizaciones lineales, con masas en g, temperaturas en K y presiones en bar:
+**Restricciones.** Se incorporan penalizaciones lineales, con masas en g, temperaturas en K y presiones en bar:
 ```math
 $$f(\mathbf z) = -m_{ads}(t_f) + 100\,\max(0,\ T_{pico} - T_{max}) + 100\,\max(0,\ P_{pico} - P_{max})$$
 ```
@@ -302,14 +302,14 @@ En la siguiente tabla, "adsorbido durante la carga" es el H₂ adsorbido al fina
 | 120 | 1000 | 30,35 | 32,36 | +6,6 % | 6,00 / 6,00 |
 | 120 | 2500 | 30,43 | 32,46 | +6,7 % | 6,00 / 6,00 |
 
-**Dos regímenes según qué límite manda:**
+**El régimen depende del impacto de la temperatura y presión admitidas:**
 
 - **T_max = 90–100 K, limita la temperatura.** La presión no supera 3,1 MPa y el lecho llega justo a $T_{max}$. La rampa gana entre **+10 y +19 %**.
 - **T_max = 110–120 K, limita la presión.** Todos los casos llegan a 6 MPa.
   - Con flujo constante el lecho no pasa de ~108 K, por lo que el resultado a 110 K y a 120 K es idéntico.
   - La rampa sí aprovecha el margen de temperatura: llega a 110 K, o a 114–118 K cuando T_max = 120 K. Gana **+3 a +4 %** a 110 K y **+6 a +7 %** a 120 K.
 
-### 6.2 Por qué funciona la rampa
+### 6.2 Ventaja de la rampa
 
 ![Perfiles temporales a T_max = 90 K](outputs/cryo/perfiles_temporales_max_ads_90K.png)
 
@@ -318,7 +318,7 @@ En la siguiente tabla, "adsorbido durante la carga" es el H₂ adsorbido al fina
 **Régimen limitado por temperatura (T_max = 90 K, Figura 2).**
 
 - **Flujo constante:** el lecho se calienta lentamente y toca 90 K recién al final de la carga. Esto significa que durante casi toda la carga hubo margen de temperatura sin usar.
-- **Rampa:** parte con un pulso cuatro veces mayor. El lecho llega a 90 K en ~3,5 min y se mantiene en el límite. Después reduce el flujo para no sobrepasarlo y lo vuelve a subir al final, cuando ya no queda tiempo para que el calor generado eleve la temperatura del centro. Esta estrategia aprovecha al máximo la condición criogénica inicial del lecho, cargando la mayor cantidad de gas mientras este se adsorba mejor.
+- **Rampa:** parte con un pulso cuatro veces mayor. El lecho llega a 90 K en ~3,5 min y se mantiene en el límite. Después reduce el flujo para no sobrepasarlo y lo vuelve a subir al final, cuando ya no queda tiempo para que el calor generado eleve la temperatura del centro. Esta estrategia aprovecha al máximo la condición criogénica inicial del lecho, cargando la mayor cantidad de gas mientras este se pueda adsorber mejor.
 
 El resultado es que la rampa mantiene el lecho en el límite térmico durante más tiempo y aprovecha todo el margen disponible.
 
@@ -328,7 +328,7 @@ El resultado es que la rampa mantiene el lecho en el límite térmico durante m�
 
 **Perfiles radiales (Figura 3).**
 
-- **Dónde está el límite térmico:** el máximo de temperatura está siempre en el centro del lecho, mientras la pared se mantiene en 81–84 K. La diferencia centro–pared llega a ~30 K, de modo que lo que limita la capacidad es la conducción dentro del lecho.
+- **Límite térmico:** el máximo de temperatura está siempre en el centro del lecho, mientras la pared se mantiene en 81–84 K. La diferencia centro–pared llega a ~30 K, de modo que lo que limita la capacidad es la conducción dentro del lecho.
 - **Flujo constante:** alcanza su máximo (~107 K) a mitad de la carga.
 - **Rampa:** carga más al inicio y alcanza ~114 K a los 3,8 min. Al final de la carga el centro queda en ~100 K, 6 K más frío que con flujo constante. Como el lecho está más frío al llegar a 6 MPa, el sólido retiene más H₂ a la misma presión.
 
@@ -362,7 +362,7 @@ Casi todo el beneficio se obtiene hasta U ≈ 200–500 W/m²/K. Sobre ese valor
 
 A mayor temperatura y presión, una parte creciente del H₂ queda como gas comprimido en los poros. Al final de la carga, a 120 K, hay ~46 g adsorbidos y ~20 g en fase gas.
 
-**Efecto de la rampa.** A 100 K la rampa tiene una fracción adsorbida 2–3 puntos menor que el flujo constante, porque trabaja a mayor presión. Aun así adsorbe más masa en términos absolutos, ya que alimenta bastante más H₂.
+**Efecto de la rampa.** A 100 K la rampa tiene una fracción adsorbida 2–3 puntos menor que el flujo constante, porque trabaja a mayor presión. Aun así adsorbe más masa en términos absolutos, ya que alimenta más H₂.
 
 ### 6.5 Verificación de Resultados
 
@@ -373,7 +373,7 @@ A mayor temperatura y presión, una parte creciente del H₂ queda como gas comp
 
 ## 7. Conclusiones
 
-- **La rampa de flujo optimizada adsorbe más H₂ que el flujo constante en los 24 escenarios estudiados.** La ganancia es de **+10 a +19 %** cuando limita la temperatura (T_max = 90–100 K) y de **+3 a +7 %** cuando limita la presión de 6 MPa (T_max = 110–120 K). La rampa concentra el flujo al inicio, cuando el lecho está frío, y lo reduce cuando la temperatura se acerca al límite.
+- **La rampa de flujo optimizada adsorbe más H₂ que el flujo constante en los 24 escenarios estudiados.** La ganancia es de **+10 a +19 %** cuando limita la temperatura (T_max = 90–100 K) y de **+3 a +7 %** cuando limita la presión de 6 MPa (T_max = 110–120 K). La rampa concentra el flujo al inicio, aprovechando que el lecho está frío, y lo reduce cuando la temperatura se acerca al límite.
 - **La temperatura máxima permitida es la variable que más influye en la carga.** Pasar de 90 a 110 K triplica el H₂ adsorbido durante la carga (de ~9 a ~31 g). Sobre 110 K pasa a limitar la presión y la carga se estanca.
 - **La fracción de lo alimentado que queda adsorbida baja con la temperatura:** ~85 % a 90 K, 71–76 % a 100 K y ~61 % a 110–120 K.
 - **El coeficiente externo U tiene rendimientos decrecientes sobre ~200–500 W/m²/K**, porque la resistencia dominante es la conducción del lecho. El pico de temperatura está siempre en el centro, con la pared cerca de 82 K.
@@ -391,7 +391,3 @@ Barbieri, C., Stefanizzi, M., Camporeale, S. M., & Torresi, M. (2026). Numerical
 Conradie, K. HydrogenAdsorption.jl (v1.1.0) [Software]. https://github.com/Kieraan/HydrogenAdsorption.jl
 
 NIST. (s. f.). https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm
-
-## 9. Declaración de IA
-
-Se utilizó Claude Sonnet 5.5 (Anthropic), entre el 10 de noviembre y el 9 de diciembre de 2026, para redactar eficientemente el código adicional al paquete original HydrogenAdsorption.jl (caso rampa, optimización, sensibilidad, gráficas, etc), así como para dar formato al documento README.md y modelo.md utilizando notación LaTex. La búsqueda bibliográfica, el objetivo de la optimización y la interpretación de los resultados son responsabilidad del estudiante Sebastián Rojas Chamudes.
