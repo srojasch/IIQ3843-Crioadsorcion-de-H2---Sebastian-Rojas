@@ -1,0 +1,7 @@
+parametro;valor;modo;m_total_g;m_neta_g;T_pico_K;P_final_MPa;factible;nodos_1e-5kgs
+ks;0,1;constante;22,32;8,18;100,0;0,587;true;0,91
+ks;0,1;rampa;23,74;9,6;100,0;0,626;true;5,53 0,0 0,83 0,45 0,44
+ks;0,22;constante;24,59;10,45;100,0;0,7;true;1,16
+ks;0,22;rampa;25,98;11,83;99,99;0,772;true;1,43 2,4 0,79 0,83 1,05
+ks;0,646;constante;36,58;22,44;100,0;1,688;true;2,49
+ks;0,646;rampa;39,87;25,72;100,0;2,125;true;6,11 1,46 2,78 2,02 4,23
