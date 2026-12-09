@@ -63,3 +63,42 @@ Yu, Q., & Wang, F. (2026). Liquid organic hydrogen carriers for reversible hydro
 ## 5. Declaración de IA
 
 Se utilizó Claude Sonnet 5.5 (Anthropic), entre el 10 de noviembre y el 9 de diciembre de 2026, para redactar eficientemente el código adicional al paquete original HydrogenAdsorption.jl (caso rampa, optimización, sensibilidad, gráficas, etc), así como para dar formato al documento README.md y modelo.md utilizando notación LaTex. La búsqueda bibliográfica, el objetivo de la optimización y la interpretación de los resultados son responsabilidad del estudiante Sebastián Rojas Chamudes.
+
+**Las gráficas se generanon en el primer intento de optimización, a partir de las mismas tablas de resultados generadas. Los prompts siguientes respecto a las gráficas fueron los siguientes:**
+
+**Claude**: "El barrido corregido terminó (36 minutos) y los 24 casos cumplen los dos límites durante toda la carga: P_max ≤ 6 MPa y T ≤ T_max. Los resultados están en tabla_final.csv, que ahora tiene la columna P_max_MPa, y revisé los gráficos."
+
+**Alumno**: "puedes agregar en la tabla el gas adsorbido? para poder estudiar cuanto H2 se adsorbe vs cuanto entra"
+
+**Alumno**: "maximicemos masa adsorbida, porque quiero ver como la estrategia de modificar t max y la rampa de presión vs constante afecta la masa retenida en el solido"
+
+**Claude**: "Recomendación: para el informe puedes usar cualquiera de las dos tablas; las conclusiones sobre la masa adsorbida son las mismas. La de masa adsorbida es más coherente con el foco del estudio.
+
+Si quieres, genero los gráficos de masa adsorbida frente a T_max y frente a U a partir de esta tabla."
+
+**Alumno**: "si por favor y los perfiles tambien"
+
+**Alumno**: "puedes generar los graficos y perfiles con colores que se distingan más entre ellos por favor"
+
+
+**Luego prompts respecto a la visualización de README.md:**
+
+**Alumno**: "se cargaron algunos png y otros no"
+
+**Claude**: "Con la subida por web es normal que queden archivos a medias, sobre todo si superaste el límite de 100 por tanda o si el navegador omitió algunos. Se arregla subiendo solo los que faltan."
+
+**Alumno**: "$$n_a(P,T) = n_0 \exp\left[-\left(\frac{RT}{\alpha + \beta T}\right)^{m} \ln^{m}\!\left(\frac{p_0}{P}\right)\right]$$ 
+
+por algún motivo en la vista previa de github se ve ln^m ! (p0/P)"
+
+**Claude**: "GitHub procesa primero el Markdown y después las fórmulas, y \! (un espacio negativo de LaTeX) lo toma como un carácter escapado y lo convierte en un ! suelto. Por eso aparece "ln^m ! (p0/P)".
+
+Arreglo rápido: borra el \! de la fórmula.
+
+Arreglo más robusto: escribe las fórmulas en un bloque math, que GitHub renderiza sin pasar por el escape de Markdown. En el archivo queda así (con tres comillas invertidas al abrir y al cerrar):"
+
+**Aporte de la IA en la entrega**
+El uso de IA fue fundamental durante todo el proceso de redacción de código, ya que personalmente carezco de las habilidades de programación necesarias para escribir las rutinas de optimización y generación de figuras. Haber escrito yo mismo todo el código de los distintos archivos nuevos hubiese consumido gran parte del tiempo dedicado al proyecto, y siendo este un paso rutinario, opté por describir mis objetivos y plantear mi problema a la IA, pidiendo que creara un código que hiciera exactamente lo que yo necesitaba: optimizar el flujo de entrada sujeto a restricciones operacionales, a partir del código original HydrogenAdsorption.jl. Gracias a esto, pude dedicar más tiempo a la búsqueda bibliográfica de investigaciones, informes técnicos, revisiones y artículos que me permitieran entender de mejor manera tanto la tecnología como el contexto en la transcición energética.
+
+Personalmente, creo que para tareas rutinarias como redactar código a partir de instrucciones y objetivos claros, utilizar IA presenta un gran aporte, ya que hace esto mucho más rápido que una persona, y casi sin cometer errores. Sin embargo, aún existe una brecha entre el criterio humano y el de una IA, esto se vio en instancias donde la IA buscaba fuentes bibliográficas de manera proactiva, pero al yo revisarlas la gran mayoría de las veces no eran aplicables a mi proyecto. Otra instancia de error fueron los primeros intentos de optimización y generación de figuras, donde los resultados convergían a valores sin sentido para el sistema físico (como flujos nulos o presiones nulas), y figuras ilegibles. Sin embargo, estos errores fueron fáciles de corregir, a diferencia de los intentos de hacer entender a la IA que su revisión bibliográfica no comprendía bien cual información servía y cual no.
+
